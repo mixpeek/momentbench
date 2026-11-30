@@ -180,3 +180,19 @@ def test_site_headlines_come_from_the_release_primary_groups():
     # The free start path is on the page, and crawlers can find it.
     assert 'id="start"' in page and "momentbench diagnose" in page
     assert "https://momentbench.com/" in (ROOT / "site/sitemap.xml").read_text()
+
+
+def test_readme_results_table_matches_the_leaderboard():
+    """The README's results block is the leaderboard's primary groups, so it cannot
+    drift from docs/leaderboard.json (scripts/readme_results.py rewrites it)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "readme_results", ROOT / "scripts/readme_results.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    board = json.loads(read("docs/leaderboard.json"))
+    readme = read("README.md")
+    assert mod.render(board) in readme
+    rows = [r for g in board["groups"] if g["compatibility_key"] in
+            board["primary_keys"].values() for r in g["rows"]]
+    assert readme.count("% (") == len(rows)
