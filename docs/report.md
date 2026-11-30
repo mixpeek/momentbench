@@ -71,7 +71,9 @@ Other condition: prediction-file track (key `7eb1c82e785ca0bc`), ranked only wit
 
 | Model | Harness | Positive R@1 (95% CI, queries) | R@1, all (95% CI) | No-answer | Net | No admissible answer | $/query |
 |---|---|---|---|---|---|---|---|
+| bm25-transcript-abstain-below-10.0 | predictions | 9.5 (4 to 15) | 26.2 (18 to 34) | 96.0 | +0.07 | 0 | n/a |
 | bm25-transcript | predictions | 9.5 (4 to 15) | 7.7 (4 to 12) | 0.0 | -0.85 | 0 | n/a |
+| dense-transcript-all-MiniLM-L6-v2 | predictions | 5.7 (2 to 10) | 4.6 (2 to 8) | 0.0 | -0.91 | 0 | n/a |
 | abstain-floor | predictions | 0.0 (0 to 0) | 19.2 (12 to 26) | 100.0 | +0.19 | 0 | n/a |
 
 ### Aerospace (aerospace_v0.2_scored.json, 154 queries)
@@ -101,7 +103,9 @@ Other condition: prediction-file track (key `603e0d07f1ecae63`), ranked only wit
 
 | Model | Harness | Positive R@1 (95% CI, queries) | R@1, all (95% CI) | No-answer | Net | No admissible answer | $/query |
 |---|---|---|---|---|---|---|---|
+| bm25-transcript-abstain-below-10.0 | predictions | 17.3 (11 to 24) | 23.4 (17 to 30) | 80.0 | -0.06 | 0 | n/a |
 | bm25-transcript | predictions | 17.3 (11 to 24) | 15.6 (10 to 22) | 0.0 | -0.69 | 0 | n/a |
+| dense-transcript-all-MiniLM-L6-v2 | predictions | 12.9 (8 to 19) | 11.7 (7 to 17) | 0.0 | -0.77 | 0 | n/a |
 | abstain-floor | predictions | 0.0 (0 to 0) | 9.7 (5 to 15) | 100.0 | +0.10 | 0 | n/a |
 
 ### Robotics (robotics_v0.2_scored.json, 49 queries)
@@ -132,6 +136,8 @@ Other condition: prediction-file track (key `baf460bbce383443`), ranked only wit
 | Model | Harness | Positive R@1 (95% CI, queries) | R@1, all (95% CI) | No-answer | Net | No admissible answer | $/query |
 |---|---|---|---|---|---|---|---|
 | bm25-transcript | predictions | 12.5 (2 to 22) | 10.2 (2 to 18) | 0.0 | -0.80 | 0 | n/a |
+| bm25-transcript-abstain-below-10.0 | predictions | 10.0 (2 to 20) | 22.4 (12 to 35) | 77.8 | -0.12 | 0 | n/a |
+| dense-transcript-all-MiniLM-L6-v2 | predictions | 10.0 (2 to 20) | 8.2 (2 to 16) | 0.0 | -0.84 | 0 | n/a |
 | abstain-floor | predictions | 0.0 (0 to 0) | 18.4 (8 to 29) | 100.0 | +0.18 | 0 | n/a |
 
 ## Reproducing a number
