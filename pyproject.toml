@@ -31,6 +31,11 @@ dependencies = [
 dense = [
     "sentence-transformers>=3.0",
 ]
+# Dense baselines by model-registry id (scripts/dense_predictions.py); minipeek main carries
+# the registry lookup, pinned until a release includes it
+minipeek = [
+    "minipeek[models] @ git+https://github.com/mixpeek/minipeek@c507014ff616e0decfa043203e4c47cd3d6b065d",
+]
 models = [
     "openai>=1.30",
     "anthropic>=0.30",

@@ -8,8 +8,11 @@ from scripts.dense_predictions import predictions
 
 def test_dense_ranks_cues_across_videos_and_writes_valid_moments(tmp_path):
     class Encoder:
-        def encode(self, texts, *, normalize_embeddings, convert_to_numpy):
-            assert normalize_embeddings and convert_to_numpy
+        provenance = {"registry_id": "all-minilm-l6-v2"}
+        roles = []
+
+        def encode(self, texts, role):
+            self.roles.append(role)
             vectors = {"launch": [1, 0], "rocket": [1, 0], "ocean": [0, 1]}
             return np.array([vectors[text] for text in texts])
 
@@ -25,7 +28,11 @@ def test_dense_ranks_cues_across_videos_and_writes_valid_moments(tmp_path):
     b = tmp_path / "b.transcript.json"
     b.write_text(json.dumps([{"t_in": 5, "t_out": 8, "text": "rocket"},
                              {"t_in": 8, "t_out": 9, "text": "outside the video"}]))
-    out = predictions(queries, manifest, tmp_path, Encoder())
+    encoder = Encoder()
+    out = predictions(queries, manifest, tmp_path, encoder)
+    # e5 and bge prefix queries and passages differently, so the role must reach the model
+    assert encoder.roles == ["document", "query"]
+    assert out["model"] == {"registry_id": "all-minilm-l6-v2"}
     moments = out["predictions"][0]["moments"]
     assert moments[0] == {"asset_id": "b", "t_in": 5, "t_out": 6}
     assert [(m["asset_id"], m["t_in"]) for m in moments[1:]] == [("a", i) for i in range(4)]

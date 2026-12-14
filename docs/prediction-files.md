@@ -78,16 +78,28 @@ It scores 10.2% Recall@1 on robotics, the row on the leaderboard, which never lo
 frame. The never-answer floor (an empty list everywhere) scores the share of no-answer
 queries.
 
-To compare BM25 with dense retrieval over the same transcript cues, install the dense
-extra and run the MiniLM baseline. It downloads the model on first use, then encodes
-queries and cues on CPU and ranks up to five cues across the collection by cosine
-similarity.
+To compare BM25 with dense retrieval over the same transcript cues, run the dense
+baseline. It encodes queries and cues on CPU and ranks up to five cues across the
+collection by cosine similarity. Models are named by their id in Mixpeek's public model
+registry ([mixpeek.com/models](https://mixpeek.com/models)), which pins each model's
+Hugging Face revision, ONNX export, pooling and prefixes, and the script runs them with
+[minipeek](https://github.com/mixpeek/minipeek)'s ONNX embedder (no torch). Both are
+Mixpeek's; the scoring never depends on them.
 
 ```bash
-pip install -e ".[dense]"
+pip install -e ".[minipeek]"
 python scripts/dense_predictions.py -q data/queries/scored/robotics_v0.2_scored.json -o dense.json
 momentbench score-predictions -p dense.json -q data/queries/scored/robotics_v0.2_scored.json
 ```
+
+`--model bge-small-en-v1-5` (or any registry text model with a local ONNX export) swaps
+the model; the prediction file records the registry id and the exact weights it used.
+The MiniLM default gives the same top answer as the published MiniLM run on all 333
+scored queries (top five identical on 326; the rest are near-ties ordered differently
+by ONNX and torch). To reproduce the published files exactly, use
+`pip install -e ".[dense]"` and `--backend sentence-transformers` (the default when minipeek is not installed). If an older
+minipeek 0.1.1 is already installed, add `--force-reinstall` so pip takes the pinned
+commit, which has the same version number.
 
 `--abstain-below 10` makes BM25 return no moment when its best transcript match scores
 under 10. It lifts net score in every domain, but only by answering less: positive-query
