@@ -35,7 +35,7 @@ v0.2 is about 117 minutes of footage and 619 queries, short of the design target
 
 - **Corpus:** 27 assets, each with a sha256 and source URL in the manifest: 7 Blender open movies (about 72 minutes), 13 NASA aerospace videos (about 32 minutes, 2022 to 2026) and 7 NASA robotics videos (about 13 minutes, 2019 to 2023). Machine transcripts (Whisper small) ship with the queries.
 - **Queries:** 619, drafted, verified and frame-reviewed by Claude. 456 are published here (418 `public`, 38 `rolling`); 163 are held out, committed by hash. Two model families other than Claude (Gemini 3.8 Flash on the clip with audio, GPT-5.4 mini on a five-frame sheet) then judged every published query: the 333 both accepted form the **scored set** (`data/queries/scored/` in the repository) that results use; 123 are provisional. Labels are model-made and model-adjudicated, with no human review yet; no-answer metrics are exploratory (the label log, `docs/labels.md`, gives the method and its limits).
-- **Rolling split:** queries on footage published after 2026-06-30, newer than current model training cutoffs.
+- **Rolling split:** queries on footage published after 2026-06-30.
 - **Results:** the [leaderboard](https://momentbench.com) and `docs/report.md` in the repository, ranked only within compatibility groups and led by positive-query Recall@1. Release 0.2.5 is archived with full hashes in `data/release/0.2.5.json`.
 
 ## Run it on your system

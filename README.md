@@ -11,7 +11,7 @@
 **Current release (v0.2.5):** 27 hash-verified assets in three domains: 7 Blender open movies (about 72 minutes), 13 NASA aerospace videos (about 32 minutes, 2022 to 2026) and 7 NASA robotics videos (about 13 minutes, 2019 to 2023), with machine transcripts in [`data/transcripts`](data/transcripts). The queries, transcripts, runs and the 25 videos with confirmed licences are also on Hugging Face at [`Mixpeek/momentbench`](https://huggingface.co/datasets/Mixpeek/momentbench). Queries:
 
 - [`data/queries/film_v0.2.json`](data/queries/film_v0.2.json): 184 public film queries across all four tiers; 82 more are held out.
-- [`data/queries/aerospace_v0.2.json`](data/queries/aerospace_v0.2.json): 202 NASA queries across all four tiers, 164 `public` and 38 `rolling` (footage published after current model training cutoffs); 65 more are held out.
+- [`data/queries/aerospace_v0.2.json`](data/queries/aerospace_v0.2.json): 202 NASA queries across all four tiers, 164 `public` and 38 `rolling` (footage published after 2026-06-30; see [`docs/protocol.md`](docs/protocol.md)); 65 more are held out.
 - [`data/queries/robotics_v0.2.json`](data/queries/robotics_v0.2.json): 70 public NASA robotics queries across all four tiers; 16 more are held out.
 - [`data/queries/sample.json`](data/queries/sample.json): the 4-query v0.1 seed, kept for comparison with earlier runs.
 
@@ -19,7 +19,7 @@ In total 619 queries across film, aerospace and robotics, 456 in this repository
 
 **Roadmap:** the design target is 75 hours of rights-cleared video and 500 queries across 4 difficulty tiers. v0.2.5 has not reached it, so cite the numbers above for this release. See [`docs/scope.md`](docs/scope.md).
 
-Maintained by [Mixpeek](https://mixpeek.com). Mixpeek's own pipeline is one entrant on the leaderboard and follows the same rules as every other. See [`GOVERNANCE.md`](GOVERNANCE.md).
+Maintained by [Mixpeek](https://mixpeek.com). Mixpeek's own pipeline has no row on the leaderboard; one would follow the same rules as every other entrant. See [`GOVERNANCE.md`](GOVERNANCE.md).
 
 ## Results
 
@@ -159,7 +159,7 @@ momentbench agentic claude-opus-5-5 \
   --corpus-dir /path/to/videos --anonymize-titles --effort high --trials 5
 ```
 
-- **Corpus on disk:** `--corpus-dir` holds `<asset_id>.mp4` (or `.mov`, `.mkv`). Transcripts are read from `--transcripts-dir`, default `data/transcripts`. Queries whose gold video is missing are skipped, and the run says how many.
+- **Corpus on disk:** `--corpus-dir` holds `<asset_id>.mp4` (or `.mov`, `.mkv`). Transcripts are read from `--transcripts-dir`, default `data/transcripts`. A corpus with a missing or unverified video is refused. `--partial` runs anyway, skips the queries whose gold video is missing, says how many, and saves the run as not reportable under `data/results/debug`.
 - **Repeated trials:** each query runs `--trials` times. Recall@1 is the mean over trials, with a 95% bootstrap interval resampled over queries.
 - **Cost:** token usage is recorded per trial and priced from [`configs/pricing.json`](configs/pricing.json), which carries an as-of date. Report Recall@1 against cost per query at each effort level.
 - **Failures count:** a trial that refuses, hits the turn limit or never submits scores zero and stays in the denominator.

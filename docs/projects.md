@@ -41,7 +41,7 @@ so compare prediction-file results with prediction-file results.
    usually evaluated with the right video given. Run one on all 27 videos, convert its
    output with `scripts/convert_predictions.py`, and measure the drop. Needs a GPU.
 5. **Test footage newer than training cutoffs.** Aerospace has 38 `rolling` queries, 30 of them
-   scored, from footage published after current model training cutoffs. Compare them with the public
+   scored, from footage published after 2026-06-30. Compare them with the public
    queries and test whether the gap survives the small sample.
 6. **Audit the labels.** Every label is a model judgement ([`labels.md`](labels.md)), so
    no person has reviewed them. Review a random sample by hand, report the error rate by

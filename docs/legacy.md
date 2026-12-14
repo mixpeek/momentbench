@@ -52,7 +52,11 @@ Install OSS dependencies: `pip install -e ".[oss]"`
 
 ## Mixpeek ingest for your own footage
 
-These commands use the `mixpeek` adapter, one of the indexed-platform adapters above.
+These commands use the `mixpeek` adapter, one of the indexed-platform adapters above. They
+record the earlier workflow and do not run end to end as written: the adapter refuses to
+run without the git sha of the server build it queries (`server_build`, see
+`momentbench/models/mixpeek_adapter.py`), which `momentbench run` does not pass, and
+`ingest` saves nothing for the later commands to read.
 
 ```bash
 # Ingest your video corpus into Mixpeek
